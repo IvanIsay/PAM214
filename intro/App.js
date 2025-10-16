@@ -12,11 +12,16 @@ export default function App() {
 
     <View style={styles.container}>
 
-      <Text> Contador: {contador} </Text>
+      <Text style={styles.texto}> Contador: </Text>
+      <Text style={styles.texto2}> {contador} </Text>
 
-      <Button title="Agregar" onPress={()=>setContador(contador+1)}/>
-        <Button title="Quitar" onPress={()=>setContador(contador-1)}/>
-          <Button title="Reiniciar" onPress={()=>setContador(0)}/>
+
+      <View style={styles.contenedorBotones}>
+      <Button color="red"  title="Agregar" onPress={()=>setContador(contador+1)}/>
+      <Button color="blue" title="Quitar" onPress={()=>setContador(contador-1)}/>
+      <Button color="yellow" title="Reiniciar" onPress={()=>setContador(0)}/>
+      </View>
+
 
       <StatusBar style="auto" />
       
@@ -30,8 +35,29 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#d8d7d7ff',
     alignItems: 'center',
     justifyContent: 'center',
   },
+  texto:{
+    color:'#370fe8ff',
+    fontSize:30,
+    fontFamily:'Time New Roman',
+    fontWeight:'bold',
+    fontStyle:'italic',
+    textDecorationLine:'line-through',
+  },
+    texto2:{
+    color:'#f60808ff',
+    fontSize:40,
+    fontFamily:'Courier',
+    fontWeight:'900',
+    textDecorationLine:'underline',
+  },
+  contenedorBotones:{
+    marginTop:15,
+    flexDirection:'row',
+    gap:15,
+  },
+
 });
